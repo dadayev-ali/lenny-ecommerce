@@ -1,0 +1,6 @@
+.priceInput::-webkit-outer-spin-button,
+.priceInput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;  
+}
+

@@ -1,0 +1,19 @@
+div.customScrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+div.customScrollbar::-webkit-scrollbar-thumb {
+  background-color: #1e4c2f;
+  border-radius: 8px;
+}
+
+div.customScrollbar::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background-color: #e4e9ee;
+}
+
+@media (max-width: 640px) {
+  .customScrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

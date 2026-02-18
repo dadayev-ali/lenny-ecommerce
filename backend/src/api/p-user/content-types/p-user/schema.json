@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "p_users",
+  "info": {
+    "singularName": "p-user",
+    "pluralName": "p-users",
+    "displayName": "PUser",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "p_cart_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::p-cart-item.p-cart-item",
+      "mappedBy": "p_user"
+    }
+  }
+}

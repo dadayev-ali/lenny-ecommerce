@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "p_cart_items",
+  "info": {
+    "singularName": "p-cart-item",
+    "pluralName": "p-cart-items",
+    "displayName": "PCartItem",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "isSelected": {
+      "type": "boolean"
+    },
+    "Count": {
+      "type": "integer"
+    },
+    "p_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::p-user.p-user",
+      "inversedBy": "p_cart_items"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product"
+    }
+  }
+}
