@@ -4,7 +4,7 @@ import Image from 'next/image';
 import CollectionCard from './CollectionCard';
 import Link from 'next/link';
 
-const CollectionHeader = () => {
+const CollectionHeader = ({ userDetails, basketProducts }) => {
   return (
     <div className="mb-[60px] bg-darkGrey-300 lg:mb-[80px]">
       <div className="container grid grid-cols-1 md:grid-cols-[max-content_1fr]">
@@ -14,9 +14,11 @@ const CollectionHeader = () => {
             Eget neque aenean viverra aliquam tortor diam nunc. Dis pellentesque lectus quis velit fusce aenean nunc dui consectetur. Eu lorem est ullamcorper nisl amet non mollis.
           </div>
           <div className="flex w-full flex-col gap-[10px] md:w-fit md:flex-row">
-            <div className="w-full cursor-pointer rounded-lg border border-solid border-green-100 bg-green-100 py-[14px] text-center text-sm font-semibold text-white md:w-[180px] md:text-base xl:w-[200px] xl:text-lg">
+            <Link
+              href="/product/17"
+              className="w-full cursor-pointer rounded-lg border border-solid border-green-100 bg-green-100 py-[14px] text-center text-sm font-semibold text-white md:w-[180px] md:text-base xl:w-[200px] xl:text-lg">
               Buy Now
-            </div>
+            </Link>
             <Link
               href="/product/17"
               className="w-full cursor-pointer rounded-lg border border-solid border-green-100 bg-transparent py-[14px] text-center text-sm font-semibold text-green-100 md:w-[180px] md:text-base xl:w-[200px] xl:text-lg">
@@ -42,7 +44,11 @@ const CollectionHeader = () => {
               <div className="h-1 w-[2px] rounded-[20px] bg-white"></div>
               <div className="h-1 w-[2px] rounded-[20px] bg-white"></div>
             </div>
-            <CollectionCard />
+            <CollectionCard
+              id={17}
+              basketProducts={basketProducts}
+              userDetails={userDetails}
+            />
           </div>
         </div>
       </div>

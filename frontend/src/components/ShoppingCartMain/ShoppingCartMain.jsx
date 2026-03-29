@@ -123,10 +123,10 @@ const ShoppingCartMain = ({ products, originalProducts, isAuth, selectedProducts
                   {selectedProducts.map((item, i) => {
                     return (
                       <div
-                        className="flex items-center justify-between"
+                        className="flex items-center justify-between gap-2"
                         key={i}>
-                        <div className="text-sm sm:text-base">{item.product.name}</div>
-                        <div className="text-sm sm:text-base">
+                        <div className="min-w-0 truncate text-sm md:text-base">{item.product.name}</div>
+                        <div className="shrink-0 text-sm md:text-base">
                           {item.product.price} x {item.Count}
                         </div>
                       </div>
@@ -152,8 +152,8 @@ const ShoppingCartMain = ({ products, originalProducts, isAuth, selectedProducts
             </div>
             <div className="my-6 h-[1px] w-full bg-darkGrey-100"></div>
             <div className="mb-6 flex w-full items-center justify-between sm:mb-4">
-              <div className="text-base font-semibold text-black-100 sm:text-xl">Total Price</div>
-              <div className="text-base font-semibold text-black-100 sm:text-xl">${mainTotal.toFixed(2)}</div>
+              <div className="text-base font-semibold text-black-100 md:text-xl">Total Price</div>
+              <div className="text-base font-semibold text-black-100 md:text-xl">${mainTotal.toFixed(2)}</div>
             </div>
             <div className="flex cursor-pointer items-center justify-between rounded-xl border border-darkGrey-100  p-3">
               <div className="flex items-center gap-3">

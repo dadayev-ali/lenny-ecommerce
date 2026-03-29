@@ -11,6 +11,7 @@ import { getPopularProducts } from '@/actions/products';
 import SectionHeader from '@/components/SectionHeader/SectionHeader';
 
 const page = async () => {
+  const basket = await getUserBasket();
   const details = await getProfile();
   const suggestedProducts = await getPopularProducts(4);
   let products;
@@ -121,6 +122,8 @@ const page = async () => {
             const detail = product.attributes.merchant.data.attributes.location;
             return (
               <ProductCard
+                basketProducts={basket}
+                userDetails={details}
                 isViewChange={false}
                 key={product.id}
                 id={product.id}

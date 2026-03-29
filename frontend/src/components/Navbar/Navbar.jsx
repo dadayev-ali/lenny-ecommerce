@@ -41,7 +41,7 @@ const Navbar = ({ productCount, details, categories }) => {
           {details?.isAuth ? (
             <>
               <div className="flex items-center gap-4 pr-[2px] md:gap-7 md:pr-3">
-                <Link href="/basket">
+                <Link href="/basket" id="nav-cart-icon">
                   <NavSvgWrapper count={productCount}>
                     <ShoppingCart className="h-5 w-5 md:h-6 md:w-6" />
                   </NavSvgWrapper>
@@ -64,7 +64,7 @@ const Navbar = ({ productCount, details, categories }) => {
             </>
           ) : (
             <>
-              <Link href="/basket">
+              <Link href="/basket" id="nav-cart-icon">
                 <NavSvgWrapper count={productCount}>
                   <ShoppingCart className="h-5 w-5 md:h-6 md:w-6" />
                 </NavSvgWrapper>

@@ -3,9 +3,13 @@ import ProductCard from '&/common/ProductCard';
 import Link from 'next/link';
 import { getPopularProducts } from '@/actions/products';
 import ErrorDisplay from '../Error/ErrorDisplay';
+import { getProfile } from '@/actions/auth';
+import { getUserBasket } from '@/actions/basket';
 
 const PopularProducts = async () => {
   const { data: products, errorMessage } = await getPopularProducts(8);
+  const userDetails = await getProfile();
+  const basket = await getUserBasket();
 
   if (errorMessage) {
     return (
@@ -31,6 +35,8 @@ const PopularProducts = async () => {
               const detail = product.attributes.merchant.data.attributes.location;
               return (
                 <ProductCard
+                  basketProducts={basket}
+                  userDetails={userDetails}
                   isViewChange={false}
                   key={product.id}
                   id={product.id}

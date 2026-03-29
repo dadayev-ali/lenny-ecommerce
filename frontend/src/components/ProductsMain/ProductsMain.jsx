@@ -6,9 +6,14 @@ import { getCategories } from '@/actions/products';
 import ErrorDisplay from '../Error/ErrorDisplay';
 import Image from 'next/image';
 import ProductFlow from './ProductFlow';
+import { getProfile } from '@/actions/auth';
+import { getUserBasket } from '@/actions/basket';
 
 const ProductsMain = async ({ params, pageCount, errorMessage, products }) => {
   const { data: categories } = await getCategories();
+  const details = await getProfile();
+  const basket = await getUserBasket();
+  const baseURL = process.env.BASE_URL;
 
   if (errorMessage) {
     return <ErrorDisplay />;
@@ -30,7 +35,12 @@ const ProductsMain = async ({ params, pageCount, errorMessage, products }) => {
             <div className="text-sm font-medium text-black-100 md:text-base lg:text-xl">No product found according to your search !</div>
           </div>
         )}
-        <ProductFlow products={products} />
+        <ProductFlow
+          products={products}
+          basket={basket}
+          userDetails={details}
+          baseURL={baseURL}
+        />
         <div className="mb-[60px] mt-8 flex w-full justify-center md:mb-20 lg:mb-[120px] lg:mt-14">
           {products.length > 0 && (
             <Pagination
